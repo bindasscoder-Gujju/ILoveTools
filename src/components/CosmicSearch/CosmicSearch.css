@@ -1,0 +1,217 @@
+#search-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  width: 100%;
+}
+
+/* MAIN WRAPPER */
+
+#main {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* INPUT */
+
+.input {
+  height: 60px;
+  width: 100%;
+  border-radius: 12px;
+  padding-left: 55px;
+  padding-right: 55px;
+  border: 0.5px solid #6e8bff77;
+  background: #05071b;
+  color: white;
+  font-size: 16px;
+}
+
+.input::placeholder {
+  color: #6e8cff;
+}
+
+.input:focus {
+  outline: none;
+}
+
+/* ICONS */
+
+#search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#wormhole-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  height: 40px;
+  width: 40px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1c2452, #05071b, #2a3875);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* GLOW */
+
+#cosmic-glow {
+  position: absolute;
+  width: 30px;
+  height: 20px;
+  background: #4d6dff;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  filter: blur(20px);
+  opacity: 0.8;
+}
+
+#input-mask {
+  pointer-events: none;
+  width: 120px;
+  height: 20px;
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #05071b);
+  top: 50%;
+  left: 80px;
+  transform: translateY(-50%);
+}
+
+/* BACKGROUND EFFECTS */
+
+.nebula,
+.starfield,
+.stardust,
+.cosmic-ring {
+  position: absolute;
+}
+
+.stardust::before,
+.starfield::before,
+.cosmic-ring::before,
+.nebula::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  transform: translate(-50%, -50%) rotate(80deg);
+}
+
+/* WORMHOLE BORDER */
+
+.wormhole-border {
+  height: 42px;
+  width: 40px;
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.wormhole-border::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  background-image: conic-gradient(
+    transparent,
+    #4d6dff,
+    transparent 50%,
+    #6e8cff,
+    transparent
+  );
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  100% {
+    transform: translate(-50%, -50%) rotate(450deg);
+  }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+/* Large Laptop */
+
+@media (max-width:1200px){
+
+  #main{
+    max-width:380px;
+  }
+
+}
+
+/* Tablet */
+
+@media (max-width:992px){
+
+  #main{
+    max-width:340px;
+  }
+
+  .input{
+    height:56px;
+    font-size:15px;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width:600px){
+
+  #main{
+    max-width:100%;
+  }
+
+  .input{
+    height:52px;
+    font-size:14px;
+  }
+
+  #wormhole-icon{
+    height:36px;
+    width:36px;
+  }
+
+  .stardust::before, .starfield::before, .cosmic-ring::before, .nebula::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0px;
+    height: 0px;
+    transform: translate(-50%, -50%) rotate(80deg);
+}
+
+}
+
+/* Small Mobile */
+
+@media (max-width:400px){
+
+  .input{
+    height:48px;
+    font-size:13px;
+    padding-left:48px;
+  }
+
+  #search-icon{
+    left:14px;
+  }
+
+}
